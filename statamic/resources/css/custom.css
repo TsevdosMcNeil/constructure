@@ -16,11 +16,13 @@
   * jump. Hiding it everywhere also keeps the width consistent between pages and
   * when the menu locks scrolling.
   */
+  *,
   html {
     scrollbar-width: none;
   }
 
   /* Fallback for older Safari, which doesn't support scrollbar-width */
+  *::-webkit-scrollbar,
   html::-webkit-scrollbar {
     display: none;
   }

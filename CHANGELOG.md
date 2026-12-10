@@ -12,6 +12,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [0.11.1] - 2026-12-10
+
+### Added
+ - Project edit page shows the current "Related Projects" global defaults next to Related Title (also as its placeholder) and Related Background Colour, e.g. "Globals: **Related Projects**". Done in `app/Providers/AppServiceProvider.php` with an `EntryBlueprintFound` listener, CP only.
+
+### Changed
+ - Hide scrollbar in all elements
+
+
 ## [0.11.0] - 2026-12-10
 
 ### Added
