@@ -1,0 +1,24 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        display: 'Related Projects block'
+        instructions: 'Default title and background colour of the Related Projects block at the bottom of each project. Each project can override them.'
+        fields:
+          -
+            handle: related_title
+            field:
+              type: text
+              input_type: text
+              display: Title
+              default: 'Related Projects'
+              listable: hidden
+              width: 75
+          -
+            handle: related_background_colour
+            field: common.colour
+            config:
+              display: 'Background Colour'
+              default: blue
+              width: 25

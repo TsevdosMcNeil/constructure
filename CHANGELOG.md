@@ -12,6 +12,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [0.11.0] - 2026-12-10
+
+### Added
+ - "Related Projects" global set (`resources/blueprints/globals/related_projects.yaml`) with the block's default Title ("Related Projects") and Background Colour (blue). Create the set once in the CP: Globals > Create Global Set, handle `related_projects`.
+ - Per-project Title and Background Colour for the block (`related_title`, `related_background_colour`), new "Related Projects" section at the bottom of the Project's Main tab. Empty fields fall back to the global set, then to "Related Projects" on blue.
+
+### Changed
+ - Related Projects block redesigned: coloured background, centred title and up to 3 cards (image, title, location and architect for projects; title and date for news). New partials `projects/_related`, `_related_section` and `_related_card`.
+ - Project "Related Entry" field (`bottom_entry`) now takes up to 3 projects or news entries and moved from the Sidebar to the Main tab. Existing single values keep working, no content migration needed.
+ - With no related entries selected, the block shows the 3 previous projects instead of 1.
+
 ## [0.10.2] - 2026-11-25
 
 ### Updated

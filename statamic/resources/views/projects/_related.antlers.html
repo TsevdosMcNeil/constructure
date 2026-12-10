@@ -1,0 +1,65 @@
+{{#
+    @name Related Projects
+    @desc Block at the bottom of a project with up to 3 related projects or news entries.
+          Title and background colour come from the entry, falling back to
+          Globals > Related Projects, then to "Related Projects" on blue.
+          Entries come from `bottom_entry` (up to 3). With none selected, the
+          3 previous projects are shown.
+#}}
+
+<!-- /projects/_related.antlers.html -->
+
+{{# Tailwind: keep these classes in the build. bg-white bg-gainsboro bg-orange bg-green bg-blue bg-grey bg-slategrey bg-darkgrey bg-black bg-transparent #}}
+
+{{ related_block_title  = 'Related Projects' }}
+{{ related_block_colour = 'blue' }}
+{{ if related_title }}
+    {{ related_block_title = related_title }}
+{{ elseif related_projects:related_title }}
+    {{ related_block_title = related_projects:related_title }}
+{{ /if }}
+{{ if related_background_colour }}
+    {{ related_block_colour = related_background_colour }}
+{{ elseif related_projects:related_background_colour }}
+    {{ related_block_colour = related_projects:related_background_colour }}
+{{ /if }}
+
+{{# Light backgrounds get dark text, the rest get white text as in the design. #}}
+{{ if related_block_colour == 'white'
+    || related_block_colour == 'gainsboro'
+    || related_block_colour == 'grey'
+    || related_block_colour == 'transparent'
+}}
+    {{ related_heading_colour = 'text-black' }}
+    {{ related_name_colour    = 'text-blue' }}
+{{ else }}
+    {{ related_heading_colour = 'text-white' }}
+    {{ related_name_colour    = 'text-white' }}
+{{ /if }}
+
+{{ if bottom_entry }}
+    {{ partial:projects/related_section
+        :block_title="related_block_title"
+        :block_colour="related_block_colour"
+        :heading_colour="related_heading_colour"
+    }}
+        {{ bottom_entry }}
+            {{ partial:projects/related_card :name_colour="related_name_colour" }}
+        {{ /bottom_entry }}
+    {{ /partial:projects/related_section }}
+{{ else }}
+    {{ collection:previous in="projects" sort="date:asc" limit="3" as="items" }}
+        {{ unless no_results }}
+            {{ partial:projects/related_section
+        :block_title="related_block_title"
+        :block_colour="related_block_colour"
+        :heading_colour="related_heading_colour"
+    }}
+                {{ items }}
+                    {{ partial:projects/related_card :name_colour="related_name_colour" }}
+                {{ /items }}
+            {{ /partial:projects/related_section }}
+        {{ /unless }}
+    {{ /collection:previous }}
+{{ /if }}
+<!-- End: /projects/_related.antlers.html -->

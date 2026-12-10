@@ -240,44 +240,7 @@ color-item-orange color-item-green #}}
   {{ partial src="page_builder/{type}" }}
   {{ /page_builder }}
 
-  {{ if bottom_entry }}
-  <section id="" x-data="{ shown_related: false, load_section: true }" x-intersect.once="shown_related = true;"
-    class="fluid-container pt-8 pb-8 grid gap-4 md:grid-cols-12 md:gap-0 md:pt-0 md:pb-0 md:pl-0 md:pr-0 text-black bg-white opacity-0 animate-appearsin"
-    :class="shown_related && load_section ? 'animate-appearsin' : ''">
-    <div class="
-                max-w-none
-                md:col-span-12
-            ">
-      {{ partial:components/related_entry
-      :entrycard_id="bottom_entry.id"
-      }}
-    </div>
-  </section>
-  {{ else }}
-  {{ collection:previous
-  in="projects"
-  sort="date:asc"
-  limit="1"
-  as="items"
-  }}
-  {{ unless no_results }}
-  <section id="" 
-    x-data="{ shown_related: false, load_section: true }" 
-    x-intersect.once="shown_related = true;"
-    class="fluid-container pt-8 pb-8 grid gap-4 md:grid-cols-12 md:gap-0 md:pt-0 md:pb-0 md:pl-0 md:pr-0 text-black bg-white opacity-0 animate-appearsin"
-    :class="shown_related && load_section ? 'animate-appearsin' : ''"
-  >
-    {{ items }}
-    <div class="max-w-none md:col-span-12">
-      {{ partial:components/related_entry
-      :entrycard_id="id"
-      }}
-    </div>
-    {{ /items }}
-  </section>
-  {{ /unless }}
-  {{ /collection:previous }}
-  {{ endif }}
+  {{ partial:projects/related }}
 
 </main>
 <!-- /projects/show.antlers.html -->

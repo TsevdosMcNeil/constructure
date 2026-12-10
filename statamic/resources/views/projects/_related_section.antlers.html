@@ -1,0 +1,28 @@
+{{#
+    @name Related section
+    @desc Wrapper of the Related Projects block: coloured background, centred title
+          and a 3-column grid. The cards go in the slot.
+    @param block_title    Heading text.
+    @param block_colour   Background colour name (bg-{colour}).
+    @param heading_colour Text colour class for the heading.
+#}}
+
+<!-- /projects/_related_section.antlers.html -->
+<section id="related"
+    class="fluid-container
+        pt-6 pb-16 md:pt-6 md:pb-40
+        bg-{{ block_colour }}
+    "
+>
+    {{ partial:typography/h3
+        as="h2"
+        :content="block_title"
+        :color="heading_colour"
+        class="text-center text-3xl md:text-6xl leading-tight normal-case tracking-[-0.02em] mb-10 md:mb-24"
+    }}
+
+    <div class="grid gap-10 md:grid-cols-3 md:gap-4">
+        {{ slot }}
+    </div>
+</section>
+<!-- End: /projects/_related_section.antlers.html -->

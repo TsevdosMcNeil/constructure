@@ -56,6 +56,44 @@ tabs:
         fields:
           -
             import: page_builder
+      -
+        display: 'Related Projects'
+        instructions: 'Block at the bottom of the page. Leave Title and Background Colour empty to use the defaults from Globals > Related Projects. With no entries selected, the 3 previous projects are shown.'
+        fields:
+          -
+            handle: bottom_entry
+            field:
+              mode: default
+              create: false
+              collections:
+                - projects
+                - news
+              type: entries
+              display: 'Related Entries'
+              instructions: 'Up to 3 projects or news entries.'
+              icon: entries
+              listable: hidden
+              instructions_position: above
+              visibility: visible
+              hide_display: false
+              max_items: 3
+              replicator_preview: true
+          -
+            handle: related_title
+            field:
+              type: text
+              input_type: text
+              display: 'Related Title'
+              instructions: 'Overrides the default title.'
+              listable: hidden
+              width: 75
+          -
+            handle: related_background_colour
+            field: common.colour
+            config:
+              display: 'Related Background Colour'
+              instructions: 'Overrides the default colour.'
+              width: 25
   grid:
     display: Grid
     sections:
@@ -282,6 +320,3 @@ tabs:
             field:
               type: text
               display: 'Project Date'
-          -
-            import: related_entry
-            prefix: bottom_
