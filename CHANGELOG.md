@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [0.12.1] - 2026-12-10
+
+### Added
+ - `docs/DEPLOY.md`: "Deploying by hand" (the steps `deploy.py` runs, without the script), "Deploying with git on the server" (one-time setup, credentials with a read-only deploy key instead of a token in the pull URL, each deploy, rollback) and the shared "Server steps".
+
 ## [0.12.0] - 2026-12-10
 
 ### Added
