@@ -1,42 +1,63 @@
 /* If you don't want to use the JS in CSS syntax from `tailwind.config.site.js` you can add your own custom CSS here. Use different layers to make sure your CSS either get's purged or not: https://tailwindcss.com/docs/functions-and-directives#layer. CSS in the base layer won't get purged. */
 
 @layer base {
+  html,
+  body {
+    /* overflow-x: hidden; */
+    overflow-x: clip;
+    /* scrollbar-gutter: stable; */
+  }
+  /*
+  * Hide the scrollbar across the whole site.
+  * On devices with always-visible scrollbars, it takes up layout width, so the
+  * viewport changes size whenever it appears or disappears. On the home page,
+  * removing .overflow-hidden at the end of the intro (homeIntro.js) brought it
+  * back, shifting the intro logo off the real header logo and making the hero
+  * jump. Hiding it everywhere also keeps the width consistent between pages and
+  * when the menu locks scrolling.
+  */
+  html {
+    scrollbar-width: none;
+  }
 
-    h1, h2 {
-        @apply text-4xl md:text-9xl;
-        @apply font-normal;
-        @apply leading-tight;
-        @apply tracking-normal;
-        @apply lowercase;
-    }
-    h3 {
-        @apply text-3xl md:text-6xl;
-        @apply font-normal;
-        @apply leading-tight;
-        @apply tracking-normal;
-    }
-    h4 {
-        @apply text-4xl md:text-6xl;
-        @apply font-normal;
-        @apply leading-tight;
-        @apply tracking-normal;
-    }
-    h5 {
-        @apply text-3xl md:text-4xl;
-        @apply font-normal;
-        @apply leading-tight md:leading-5xl;
-        @apply tracking-tight;
-    }
+  /* Fallback for older Safari, which doesn't support scrollbar-width */
+  html::-webkit-scrollbar {
+    display: none;
+  }
 
+  h1,
+  h2 {
+    @apply text-4xl md:text-9xl;
+    @apply font-normal;
+    @apply leading-tight;
+    @apply tracking-normal;
+    @apply lowercase;
+  }
+  h3 {
+    @apply text-3xl md:text-6xl;
+    @apply font-normal;
+    @apply leading-tight;
+    @apply tracking-normal;
+  }
+  h4 {
+    @apply text-4xl md:text-6xl;
+    @apply font-normal;
+    @apply leading-tight;
+    @apply tracking-normal;
+  }
+  h5 {
+    @apply text-3xl md:text-4xl;
+    @apply font-normal;
+    @apply leading-tight md:leading-5xl;
+    @apply tracking-tight;
+  }
 
-    hr {
-        @apply border-black;
-    }
+  hr {
+    @apply border-black;
+  }
 
-    p {
-        @apply mb-5;
-        @apply last:mb-0;
-    }
-
+  p {
+    @apply mb-5;
+    @apply last:mb-0;
+  }
 }
-

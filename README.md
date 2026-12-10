@@ -2,7 +2,7 @@
 
 A Statamic website for [Constructure](https://beta.constructure.tm-studio.co.uk/) based on the [Statamic Starter Kit](https://github.com/pablorica/statamic_starter_kit). It is containerized with Docker for consistent local development and easy deployment to any environment.
 
-[![version](https://img.shields.io/badge/version-0.10.1-blue.svg)](https://semver.org)
+[![version](https://img.shields.io/badge/version-0.10.2-blue.svg)](https://semver.org)
 
 ---
 

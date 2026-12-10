@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [0.10.2] - 2026-11-25
+
+### Updated
+ - Show Related Content block in Projects
+ - Hide scrollbar
+
 ## [0.10.1] - 2026-11-25
 
 ### Added

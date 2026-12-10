@@ -1,6 +1,6 @@
 {{#
-    @name Projects show
-    @desc The Projects show template.
+@name Projects show
+@desc The Projects show template.
 #}}
 
 <!-- /projects/show.antlers.html -->
@@ -34,232 +34,250 @@
 
 {{ header_class = "text-left" }}
 {{ if top_title_colour }}
-    {{ header_class .= " text-" + top_title_colour }}
+{{ header_class .= " text-" + top_title_colour }}
 {{/if}}
 
 {{ subtitle_class = "" }}
 {{ if subtitle_colour }}
-    {{ subtitle_class .= " bg-" + subtitle_colour }}
+{{ subtitle_class .= " bg-" + subtitle_colour }}
 {{/if}}
 
 
-{{ project_sector   =  '' }}
-{{ project_location =  '' }}
+{{ project_sector = '' }}
+{{ project_location = '' }}
 
 {{ if sectors }}
-    {{ sectors }}  
-        {{ project_sector =  title }}
-    {{ /sectors }}
+{{ sectors }}
+{{ project_sector = title }}
+{{ /sectors }}
 {{ endif }}
 
 {{ if locations }}
-    {{ locations }}  
-        {{ project_location =  title }}
-    {{ /locations }}
+{{ locations }}
+{{ project_location = title }}
+{{ /locations }}
 {{ endif }}
 
 {{ if location_area }}
-  {{ if project_location }}
-    {{ project_location = location_area+ ', ' + project_location }}
-  {{ else }}
-    {{ project_location = location_area }}
-  {{ endif }}
+{{ if project_location }}
+{{ project_location = location_area+ ', ' + project_location }}
+{{ else }}
+{{ project_location = location_area }}
+{{ endif }}
 {{ endif }}
 
-{{# color-item-lightblue color-item-blue color-item-darkblue color-item-pink color-item-yellow color-item-orange color-item-orange color-item-green #}}
+{{# color-item-lightblue color-item-blue color-item-darkblue color-item-pink color-item-yellow color-item-orange
+color-item-orange color-item-green #}}
 
-<main id="content"
-    class="outer-grid" 
-    x-data
->
+<main id="content" class="outer-grid" x-data>
 
-    <header class="fluid-container grid grid-cols-6 md:grid-cols-12 
+  <header class="fluid-container grid grid-cols-6 md:grid-cols-12 
       gap-4 h-screen p-0 w-full">
-        <div class="
+    <div class="
           col-span-5
           md:col-span-9
           md:col-start-2
           py-2 pl-4 pr-6 md:p-0
           max-w-none
         ">
-            {{ partial:typography/h1 
-                :content="broken_title ?? title" 
-                :class="header_class" 
-            }}
-        </div>
-        <div class="
+      {{ partial:typography/h1
+      :content="broken_title ?? title"
+      :class="header_class"
+      }}
+    </div>
+    <div class="
             max-w-none
             col-span-1
             md:col-start-12
             relative
         ">
-            <a href="/{{collection.handle}}" >
-                {{ partial:icons/arrow
-                    svg_size="55"
-                    svg_class="group fill-none hover:bg-blue 
-                      rotate-[90deg] absolute z-1 
-                      right-[3.25rem] md:right-10 top-4 md:top-10 
-                      w-[35px] md:w-[55px] h-[35px] md:h-[55px]"
-                    circle_class="stroke-blue"
-                    path_class="stroke-blue group-hover:stroke-white" 
-                }} 
-            </a>
-        </div>        
-
-        {{  partial:components/image
-            :image="image"
-            image_sizes="(min-width: 1280px) 50px, (min-width: 768px) 50vw"
-            figure_class="w-full max-w-none md:col-span-12 p-0 h-full -z-10 !absolute top-0"
-            ratio="3/2"
+      <a href="/{{collection.handle}}">
+        {{ partial:icons/arrow
+        svg_size="55"
+        svg_class="group fill-none hover:bg-blue
+        rotate-[90deg] absolute z-1
+        right-[3.25rem] md:right-10 top-4 md:top-10
+        w-[35px] md:w-[55px] h-[35px] md:h-[55px]"
+        circle_class="stroke-blue"
+        path_class="stroke-blue group-hover:stroke-white"
         }}
-    </header>
-    
-    
-    <section id="subtitle" 
-        class="fluid-container 
+      </a>
+    </div>
+
+    {{ partial:components/image
+    :image="image"
+    image_sizes="(min-width: 1280px) 50px, (min-width: 768px) 50vw"
+    figure_class="w-full max-w-none md:col-span-12 p-0 h-full -z-10 !absolute top-0"
+    ratio="3/2"
+    }}
+  </header>
+
+
+  <section id="subtitle" class="fluid-container 
             pt-8 pb-8 
             grid gap-4 md:grid-cols-12 
             {{ subtitle_class }}
-        "
-    >
+        ">
 
-        <ul class="md:col-span-2 md:col-start-2">
-          {{ if project_architect }}
-            <li id="architect" 
-                class="mb-4"
-            >
-                {{ partial:typography/p 
-                    as="span"
-                    content="Architect"
-                    color="text-blue" 
-                }}
-                {{ partial:typography/p 
-                    :content="project_architect" 
-                    class="" 
-                }}
-            </li>
-          {{ endif }}
-          {{ if project_location }}
-            <li id="location" 
-                class="mb-4"
-            >
-                {{ partial:typography/p 
-                    as="span"
-                    content="Location"
-                    color="text-blue"  
-                }}
-                {{ partial:typography/p 
-                    :content="project_location" 
-                    class="" 
-                }}
-            </li>
-          {{ endif }}
-          {{ if project_team }}
-            <li id="team" 
-                class="mb-4"
-            >
-                {{ partial:typography/p 
-                    as="span"
-                    content="Team"
-                    color="text-blue"  
-                }}
-                {{ partial:typography/p 
-                    :content="project_team" 
-                    class="" 
-                }}
-            </li>
-          {{ endif }}
-          {{ if project_mep }}
-            <li id="team" 
-                class="mb-4"
-            >
-                {{ partial:typography/p 
-                    as="span"
-                    content="MEP"
-                    color="text-blue"  
-                }}
-                {{ partial:typography/p 
-                    :content="project_mep" 
-                    class="" 
-                }}
-            </li>
-          {{ endif }}
-          {{ if project_contractor }}
-            <li id="team" 
-                class="mb-4"
-            >
-                {{ partial:typography/p 
-                    as="span"
-                    content="Contractor"
-                    color="text-blue"  
-                }}
-                {{ partial:typography/p 
-                    :content="project_contractor" 
-                    class="" 
-                }}
-            </li>
-          {{ endif }}
-          {{ if project_qs }}
-            <li id="team" 
-                class="mb-4"
-            >
-                {{ partial:typography/p 
-                    as="span"
-                    content="QS"
-                    color="text-blue"  
-                }}
-                {{ partial:typography/p 
-                    :content="project_qs" 
-                    class="" 
-                }}
-            </li>
-          {{ endif }}
-          {{ if project_services }}
-            <li id="services" 
-                class="mb-4"
-            >
-                {{ partial:typography/p 
-                    as="span"
-                    content="Services"
-                    color="text-blue"  
-                }}
-                {{ partial:typography/p 
-                    :content="project_services" 
-                    class="" 
-                }}
-            </li>
-          {{ endif }}
-          {{ if project_sector }}
-            <li id="sector" 
-                class="mb-4"
-            >
-                {{ partial:typography/p 
-                    as="span"
-                    content="Sector"
-                    color="text-blue"  
-                }}
-                {{ partial:typography/p 
-                    :content="project_sector" 
-                    class="" 
-                }}
-            </li>
-          {{ endif }}
-        </ul>
-        
-        <div id="subtitle"
-            class="
+    <ul class="md:col-span-2 md:col-start-2">
+      {{ if project_architect }}
+      <li id="architect" class="mb-4">
+        {{ partial:typography/p
+        as="span"
+        content="Architect"
+        color="text-blue"
+        }}
+        {{ partial:typography/p
+        :content="project_architect"
+        class=""
+        }}
+      </li>
+      {{ endif }}
+      {{ if project_location }}
+      <li id="location" class="mb-4">
+        {{ partial:typography/p
+        as="span"
+        content="Location"
+        color="text-blue"
+        }}
+        {{ partial:typography/p
+        :content="project_location"
+        class=""
+        }}
+      </li>
+      {{ endif }}
+      {{ if project_team }}
+      <li id="team" class="mb-4">
+        {{ partial:typography/p
+        as="span"
+        content="Team"
+        color="text-blue"
+        }}
+        {{ partial:typography/p
+        :content="project_team"
+        class=""
+        }}
+      </li>
+      {{ endif }}
+      {{ if project_mep }}
+      <li id="team" class="mb-4">
+        {{ partial:typography/p
+        as="span"
+        content="MEP"
+        color="text-blue"
+        }}
+        {{ partial:typography/p
+        :content="project_mep"
+        class=""
+        }}
+      </li>
+      {{ endif }}
+      {{ if project_contractor }}
+      <li id="team" class="mb-4">
+        {{ partial:typography/p
+        as="span"
+        content="Contractor"
+        color="text-blue"
+        }}
+        {{ partial:typography/p
+        :content="project_contractor"
+        class=""
+        }}
+      </li>
+      {{ endif }}
+      {{ if project_qs }}
+      <li id="team" class="mb-4">
+        {{ partial:typography/p
+        as="span"
+        content="QS"
+        color="text-blue"
+        }}
+        {{ partial:typography/p
+        :content="project_qs"
+        class=""
+        }}
+      </li>
+      {{ endif }}
+      {{ if project_services }}
+      <li id="services" class="mb-4">
+        {{ partial:typography/p
+        as="span"
+        content="Services"
+        color="text-blue"
+        }}
+        {{ partial:typography/p
+        :content="project_services"
+        class=""
+        }}
+      </li>
+      {{ endif }}
+      {{ if project_sector }}
+      <li id="sector" class="mb-4">
+        {{ partial:typography/p
+        as="span"
+        content="Sector"
+        color="text-blue"
+        }}
+        {{ partial:typography/p
+        :content="project_sector"
+        class=""
+        }}
+      </li>
+      {{ endif }}
+    </ul>
+
+    <div id="subtitle" class="
                 max-w-none
                 md:col-start-5
                 md:col-span-8
             ">
-            {{ subtitle }} 
-        </div>
+      {{ subtitle }}
+    </div>
 
-    </section>
+  </section>
 
-    {{ page_builder scope="block" }}
-        {{ partial src="page_builder/{type}" }}
-    {{ /page_builder }}
+  {{ page_builder scope="block" }}
+  {{ partial src="page_builder/{type}" }}
+  {{ /page_builder }}
+
+  {{ if bottom_entry }}
+  <section id="" x-data="{ shown_related: false, load_section: true }" x-intersect.once="shown_related = true;"
+    class="fluid-container pt-8 pb-8 grid gap-4 md:grid-cols-12 md:gap-0 md:pt-0 md:pb-0 md:pl-0 md:pr-0 text-black bg-white opacity-0 animate-appearsin"
+    :class="shown_related && load_section ? 'animate-appearsin' : ''">
+    <div class="
+                max-w-none
+                md:col-span-12
+            ">
+      {{ partial:components/related_entry
+      :entrycard_id="bottom_entry.id"
+      }}
+    </div>
+  </section>
+  {{ else }}
+  {{ collection:previous
+  in="projects"
+  sort="date:asc"
+  limit="1"
+  as="items"
+  }}
+  {{ unless no_results }}
+  <section id="" 
+    x-data="{ shown_related: false, load_section: true }" 
+    x-intersect.once="shown_related = true;"
+    class="fluid-container pt-8 pb-8 grid gap-4 md:grid-cols-12 md:gap-0 md:pt-0 md:pb-0 md:pl-0 md:pr-0 text-black bg-white opacity-0 animate-appearsin"
+    :class="shown_related && load_section ? 'animate-appearsin' : ''"
+  >
+    {{ items }}
+    <div class="max-w-none md:col-span-12">
+      {{ partial:components/related_entry
+      :entrycard_id="id"
+      }}
+    </div>
+    {{ /items }}
+  </section>
+  {{ /unless }}
+  {{ /collection:previous }}
+  {{ endif }}
 
 </main>
 <!-- /projects/show.antlers.html -->
