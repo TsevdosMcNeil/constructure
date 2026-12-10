@@ -1,0 +1,77 @@
+# deploy.ini - settings for deploy.py, one section per environment.
+# On its first run, deploy.py copies this example to deploy.ini, then updates deploy.ini
+# when you answer its questions. deploy.ini is git-ignored and never uploaded.
+#
+# When deploy.ini holds a password (sudo_password or site_password), deploy.py sets it
+# to mode 600 and ignores it in .git/info/exclude, and warns if it's committed to git.
+# Alternatives: export DEPLOY_SUDO_PASSWORD / DEPLOY_SITE_PASSWORD.
+# Never put a password in this example: it is committed.
+#
+# Passwords: put them in quotes if they contain " ;" or " #" (after a space, those
+# start a comment). Quotes are always fine: 'secret' and "secret" both mean secret.
+# Keep comments on their own lines, like below.
+
+# Settings shared by every environment (a section can override any of them)
+[DEFAULT]
+# Compose file with the server's settings (PHP-FPM on 127.0.0.1:8454 for Nginx, no Caddy).
+# Constructure's is docker-compose.override.yml: git-ignored, it lives only on the server
+# (template: docker-compose.override.yml.example) and is never uploaded. Docker Compose
+# loads it by itself, so the server's .env doesn't need COMPOSE_FILE.
+server_compose = docker-compose.override.yml
+
+# Not uploaded (and never deleted on the server, even with --delete), nor backed up:
+#   statamic_peak/  the local Peak backup (git-ignored)
+#   *.tar.gz        the public.tar.gz and content.tar.gz downloads in public/
+extra_excludes =
+    /statamic/statamic_peak/
+    /statamic/public/*.tar.gz
+
+[staging]
+# SSH host or a Host alias from ~/.ssh/config (asked on the first run)
+host =
+# Project folder on the server: the one with docker-compose.yml, .env and statamic/
+# (Nginx serves /data/webs/constructure/statamic/public, see nginx.example)
+path = /data/webs/constructure
+
+# Health check URL. Without it, deploy.py uses STATAMIC_URL from the server's .env
+site_url = https://beta.constructure.tm-studio.co.uk/
+
+# --- Optional settings (uncomment the ones you need) ---
+
+# Staging is behind HTTP basic auth. Without a login the health check only proves that
+# Nginx answers (401). For a real check, set site_user here and site_password in your
+# deploy.ini (or $DEPLOY_SITE_PASSWORD), never in this file.
+# site_user = constructure
+# site_password =
+
+# SSH user, port and key. Empty = from ~/.ssh/config
+# user =
+# port =
+# ssh_key =
+
+# sudo password on the server. Asked when needed if empty (and $DEPLOY_SUDO_PASSWORD isn't set)
+# sudo_password =
+
+# Owner of the files on the server. Use 33:33 if the server has no www-data user (e.g. RHEL)
+# owner = www-data:www-data
+
+# Upload copy on the server (this is the default)
+# upload_dir = ~/deploy-cache/constructure-staging
+
+# Backups on the server
+# backup_dir = ~/deploy-backups
+# keep_backups = 5
+
+# Asset build, run locally in the project folder
+# build_command = docker compose exec -T node npm run build
+
+# Only docker-compose.yml, docker/, statamic/ and a committed server_compose file are
+# uploaded. extra_includes adds other top-level files. Setting extra_excludes in a
+# section replaces the [DEFAULT] list, so copy those lines too.
+# extra_includes =
+#     /Caddyfile
+
+# Production isn't set up yet. Fill in host, path and site_url when it is.
+[production]
+host =
+path =

@@ -2,7 +2,7 @@
 
 A Statamic website for [Constructure](https://beta.constructure.tm-studio.co.uk/) based on the [Statamic Starter Kit](https://github.com/pablorica/statamic_starter_kit). It is containerized with Docker for consistent local development and easy deployment to any environment.
 
-[![version](https://img.shields.io/badge/version-0.10.2-blue.svg)](https://semver.org)
+[![version](https://img.shields.io/badge/version-0.12.0-blue.svg)](https://semver.org)
 
 ---
 
@@ -32,6 +32,15 @@ wget --user constructure --password tmstudio https://beta.constructure.tm-studio
 ```bash
 wget --user constructure --password tmstudio https://beta.constructure.tm-studio.co.uk/content.tar.gz
 ```
+
+### Deploying to staging
+
+```bash
+python3 deploy.py --env staging --dry-run   # checks and preview, the site isn't touched
+python3 deploy.py --env staging
+```
+
+See [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ---
 
@@ -63,6 +72,7 @@ Full installation and deployment notes are in [docs/STATAMIC.md](docs/STATAMIC.m
 | [LIVEWIRE.md](docs/LIVEWIRE.md) | Livewire for Antlers: installation, components, bundling with Alpine, common errors |
 | [INSTAGRAM.md](docs/INSTAGRAM.md) | Instagram feed addon and Meta access tokens |
 | [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Compilation errors (Vite) and other known issues |
+| [DEPLOY.md](docs/DEPLOY.md) | Deploying to staging or production with `deploy.py`: settings, what is uploaded, backups and rollback |
 | [IndicativeSizing.md](docs/IndicativeSizing.md) | The Indicative Sizing tool at `/sizing` |
 
 ---

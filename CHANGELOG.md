@@ -12,6 +12,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [0.12.0] - 2026-12-10
+
+### Added
+ - `deploy.py`: deploys the project to staging or production over SSH and rsync. It builds the assets locally, uploads the code to a copy on the server, previews the changes, backs up, syncs with sudo, sets owner and permissions, runs `composer install --no-dev` and the cache commands, and checks the site responds. Never touches content, users, uploads, storage or `.env` files. `--rollback` restores a backup.
+ - `deploy.ini.example` with Constructure's settings: staging folder `/data/webs/constructure`, health check on `https://beta.constructure.tm-studio.co.uk/`, the server-only `docker-compose.override.yml`, and local folders to leave out. `deploy.py` copies it to `deploy.ini` on its first run.
+ - `docs/DEPLOY.md`, linked from the README.
+ - `deploy.ini` in `.gitignore`.
+
+### Changed
+ - `deploy.py` (from the generic Statamic/Docker version): `server_compose` setting for the server's compose file. A committed one is uploaded and must be in `COMPOSE_FILE`. A git-ignored one, like Constructure's `docker-compose.override.yml`, stays on the server and Compose loads it by itself. Settings in `[DEFAULT]` apply to every environment, and `extra_excludes` are also left out of the server backups.
+
 ## [0.11.2] - 2026-12-10
 
 ### Added
