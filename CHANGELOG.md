@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [0.11.2] - 2026-12-10
+
+### Added
+ - Globals > Related Projects: "Show previous projects when none are selected" toggle (`related_show_previous`, on by default). Off: projects with no Related Entries show no block. A set saved before this option existed counts as on.
+ - Project: "Hide Related Projects" toggle (`related_hide`) in the Related Projects section. It hides the block on that project in every case.
+ - Project edit page: Related Entries instructions say what happens with none selected, following the global toggle.
+
 ## [0.11.1] - 2026-12-10
 
 ### Added

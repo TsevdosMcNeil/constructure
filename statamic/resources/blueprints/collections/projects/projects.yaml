@@ -58,8 +58,16 @@ tabs:
             import: page_builder
       -
         display: 'Related Projects'
-        instructions: 'Block at the bottom of the page. Leave Title and Background Colour empty to use the defaults from Globals > Related Projects. With no entries selected, the 3 previous projects are shown.'
+        instructions: 'Block at the bottom of the page. Leave Title and Background Colour empty to use the defaults from Globals > Related Projects. With no entries selected, Globals > Related Projects decides whether the 3 previous projects are shown.'
         fields:
+          -
+            handle: related_hide
+            field:
+              type: toggle
+              display: 'Hide Related Projects'
+              instructions: 'Hide this block on this project, whatever the settings below and in Globals.'
+              default: false
+              listable: hidden
           -
             handle: bottom_entry
             field:

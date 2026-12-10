@@ -4,7 +4,7 @@ tabs:
     sections:
       -
         display: 'Related Projects block'
-        instructions: 'Default title and background colour of the Related Projects block at the bottom of each project. Each project can override them.'
+        instructions: 'Defaults for the Related Projects block at the bottom of each project. Each project can override the title and colour, or hide the block.'
         fields:
           -
             handle: related_title
@@ -22,3 +22,11 @@ tabs:
               display: 'Background Colour'
               default: blue
               width: 25
+          -
+            handle: related_show_previous
+            field:
+              type: toggle
+              display: 'Show previous projects when none are selected'
+              instructions: 'When a project has no Related Entries, show its 3 previous projects. Off: the block is not shown on those projects.'
+              default: true
+              listable: hidden

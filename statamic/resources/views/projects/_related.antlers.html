@@ -4,7 +4,9 @@
           Title and background colour come from the entry, falling back to
           Globals > Related Projects, then to "Related Projects" on blue.
           Entries come from `bottom_entry` (up to 3). With none selected, the
-          3 previous projects are shown.
+          3 previous projects are shown unless Globals > Related Projects >
+          "Show previous projects" is off. `related_hide` on the project hides
+          the block in every case.
 #}}
 
 <!-- /projects/_related.antlers.html -->
@@ -37,29 +39,32 @@
     {{ related_name_colour    = 'text-white' }}
 {{ /if }}
 
-{{ if bottom_entry }}
-    {{ partial:projects/related_section
-        :block_title="related_block_title"
-        :block_colour="related_block_colour"
-        :heading_colour="related_heading_colour"
-    }}
-        {{ bottom_entry }}
-            {{ partial:projects/related_card :name_colour="related_name_colour" }}
-        {{ /bottom_entry }}
-    {{ /partial:projects/related_section }}
-{{ else }}
-    {{ collection:previous in="projects" sort="date:asc" limit="3" as="items" }}
-        {{ unless no_results }}
-            {{ partial:projects/related_section
-        :block_title="related_block_title"
-        :block_colour="related_block_colour"
-        :heading_colour="related_heading_colour"
-    }}
-                {{ items }}
-                    {{ partial:projects/related_card :name_colour="related_name_colour" }}
-                {{ /items }}
-            {{ /partial:projects/related_section }}
-        {{ /unless }}
-    {{ /collection:previous }}
-{{ /if }}
+{{ unless related_hide }}
+    {{ if bottom_entry }}
+        {{ partial:projects/related_section
+            :block_title="related_block_title"
+            :block_colour="related_block_colour"
+            :heading_colour="related_heading_colour"
+        }}
+            {{ bottom_entry }}
+                {{ partial:projects/related_card :name_colour="related_name_colour" }}
+            {{ /bottom_entry }}
+        {{ /partial:projects/related_section }}
+    {{ elseif related_projects:related_show_previous !== false }}
+        {{# A global set saved before this option existed has no value: treat it as on. #}}
+        {{ collection:previous in="projects" sort="date:asc" limit="3" as="items" }}
+            {{ unless no_results }}
+                {{ partial:projects/related_section
+                    :block_title="related_block_title"
+                    :block_colour="related_block_colour"
+                    :heading_colour="related_heading_colour"
+                }}
+                    {{ items }}
+                        {{ partial:projects/related_card :name_colour="related_name_colour" }}
+                    {{ /items }}
+                {{ /partial:projects/related_section }}
+            {{ /unless }}
+        {{ /collection:previous }}
+    {{ /if }}
+{{ /unless }}
 <!-- End: /projects/_related.antlers.html -->

@@ -34,8 +34,8 @@ class AppServiceProvider extends ServiceProvider
 
     /**
      * In the CP, show the current "Related Projects" global defaults next to
-     * the Project's Related Title and Related Background Colour fields, so
-     * editors can see what an empty field falls back to.
+     * the Project's Related Entries, Related Title and Related Background
+     * Colour fields, so editors can see what an empty field falls back to.
      * Keep the fallbacks in step with resources/views/projects/_related.antlers.html.
      */
     protected function showRelatedProjectsDefaults(): void
@@ -51,6 +51,18 @@ class AppServiceProvider extends ServiceProvider
 
             $title  = $globals?->get('related_title') ?: 'Related Projects';
             $colour = $globals?->get('related_background_colour') ?: 'blue';
+
+            // Unset (set saved before the option existed) counts as on, as in the template.
+            $showPrevious = $globals?->get('related_show_previous') !== false;
+
+            if ($event->blueprint->hasField('bottom_entry')) {
+                $event->blueprint->ensureFieldHasConfig('bottom_entry', [
+                    'instructions' => 'Up to 3 projects or news entries. With none selected: '
+                        .($showPrevious
+                            ? '**the 3 previous projects are shown** (Globals).'
+                            : '**the block is not shown** (Globals).'),
+                ]);
+            }
 
             if ($event->blueprint->hasField('related_title')) {
                 $event->blueprint->ensureFieldHasConfig('related_title', [
