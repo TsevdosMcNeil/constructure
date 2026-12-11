@@ -175,6 +175,52 @@ php artisan vendor:publish --tag=environment-colours-config
 
 and edit `config/environment-colours.php`. Each environment has `url`, `app_env`, `label`, `description` (badge tooltip), `colour` and `colour_text` (top bar), and `accent` and `accent_text` (badge). The first one that matches wins.
 
+## Checking it's working
+
+Run these on the site (local or server). In Docker, put `docker compose exec statamic` in front, e.g. `docker compose exec statamic php please environment-colours:status`.
+
+**1. Composer has installed it:**
+
+```bash
+composer show codigo/statamic-environment-colours
+```
+
+Good: it prints `name : codigo/statamic-environment-colours`, the version (`versions : * 1.1.0`) and, for a folder install, `path : …/addons/codigo/statamic-environment-colours`. `Package … not found` means it isn't installed: run `composer install` (or the `composer require` from Installation).
+
+**2. Statamic has loaded it, and what it detects:**
+
+```bash
+php please environment-colours:status
+php please environment-colours:status --url=https://staging.example.com   # as if the CP were opened there
+```
+
+Good output:
+
+```text
+Enabled:  yes
+Detect:   auto
+URL:      https://staging.example.com  (staging.example.com)
+APP_ENV:  production
+
++-------------+-----------------------------+------------+---------+---------+
+| Environment | URLs                        | APP_ENV    | Label   | Colour  |
++-------------+-----------------------------+------------+---------+---------+
+| production  | https://example.com         | production | LIVE    | #b32d2e |
+| staging     | https://staging.example.com | staging    | STAGING | #947000 |
+| local       | -                           | local      | LOCAL   | #2e7d32 |
++-------------+-----------------------------+------------+---------+---------+
+Detected: staging
+```
+
+- `Detected:` names the environment the CP will show. Without `--url` it checks `APP_URL`; the browser uses the address the CP is opened on.
+- `Detected: unrecognised` means no URL or `APP_ENV` matched: check the URLs in `.env` (`www`, ports, paths) and run `php artisan config:clear`.
+- `Command "environment-colours:status" is not defined` means Statamic hasn't loaded the addon: run `php please addons:discover` and `php artisan optimize:clear`.
+- `Enabled: no` means `ENVIRONMENT_COLOURS_ENABLED=false` is set.
+
+**3. In the browser:** open the Control Panel and reload. The top bar has the environment's colour, the badge shows in the bottom-left corner, and the tab title starts with `[LIVE]`, `[STAGING]` or `[LOCAL]`. If the terminal says the right environment but the CP doesn't change, clear the browser cache or run `php artisan view:clear`.
+
+**4. In CP > Addons:** the addon is listed on the **Installed** tab, at the bottom under "Unlisted Addons", until it is on the Statamic Marketplace (see [PUBLISHING.md](PUBLISHING.md)).
+
 ## How it works
 
 - A view composer on Statamic's CP `<head>` partial (`statamic::partials.head`, used by every CP page and the login screen in Statamic 5 and 6) pushes a `<style>` block and a short script to its `head` stack. No assets to publish or build.

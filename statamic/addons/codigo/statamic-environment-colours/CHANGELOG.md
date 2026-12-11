@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Added
  - Local environment: green top bar (`#2e7d32`), "● LOCAL" badge (`#7ed38a` on `#0b2e13`) and "[LOCAL]" in the tab title. Detected by `APP_ENV=local`, or by `ENVIRONMENT_COLOURS_LOCAL_URL`. Remove the `local` entry from the published config to keep local machines uncoloured.
+ - README: "Checking it's working" (`composer show`, `environment-colours:status` with example output and what each result means, the browser, CP > Addons).
 
 ## [1.0.0] - 2026-12-11
 

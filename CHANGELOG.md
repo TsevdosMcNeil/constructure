@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [0.13.4] - 2026-12-11
+
+### Added
+ - Environment Colours addon README: "Checking it's working" section, with `composer show codigo/statamic-environment-colours`, `php please environment-colours:status` (example output and what each result means), Docker versions, the browser check and where it shows in CP > Addons.
+
 ## [0.13.3] - 2026-12-11
 
 ### Added
