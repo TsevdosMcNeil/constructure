@@ -2,7 +2,7 @@
 
 A small Statamic addon that makes the current environment obvious in the Control Panel, so nobody edits the live site thinking it is staging. It is the Statamic version of the Codigo Environment Colours WordPress plugin.
 
-[![version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://semver.org)
+[![version](https://img.shields.io/badge/version-1.2.0-blue.svg)](https://semver.org)
 
 | Environment | Top bar | Badge | Tab title |
 | --- | --- | --- | --- |
@@ -15,8 +15,8 @@ A coloured stripe also runs along the top of every CP page, including the login 
 
 ## Requirements
 
-- Statamic 5 or 6 (tested on 5.74 and 6.44)
-- PHP 8.1+
+- Statamic 4, 5 or 6 (tested on 4.58, 5.74 and 6.44)
+- PHP 8.0+ (whatever the site's Statamic needs)
 
 ## Installation
 
@@ -118,6 +118,24 @@ Open the Control Panel and reload: the top bar and badge should show the environ
 
 **Keep the project in step:** `composer require` changed the server's `composer.json` and `composer.lock`. Copy those changes, and the `addons/` folder, back into the project's repository, or a later deploy will undo them.
 
+### Older sites: "not loaded, because they are affected by security advisories"
+
+Recent Composer versions (2.9+) refuse to install package versions that have known security advisories. On an older site (e.g. Statamic 4 on Laravel 9), that includes the versions already in its `composer.lock`, so `composer require` fails even though the addon itself is fine.
+
+Install the addon without that check, for this one command, and without `-W` so nothing else is upgraded:
+
+```bash
+composer require codigo/statamic-environment-colours:"*" --no-blocking
+# Docker:
+docker compose exec statamic composer require codigo/statamic-environment-colours:"*" --no-blocking
+```
+
+On Composer 2.9, use `--no-security-blocking` instead of `--no-blocking` (`composer --version` shows which one you have). Add `--update-no-dev --optimize-autoloader` on a server. Later `composer install` runs from the lock file are not blocked; later `composer update` runs need the same flag.
+
+To turn the check off for the whole site instead (it is then off for every update, so prefer the flag): `composer config policy.advisories.block false` (Composer 2.10+) or `composer config audit.block-insecure false` (Composer 2.9).
+
+The advisories are real: plan an upgrade of the site's Statamic and Laravel.
+
 ## Configuration
 
 Set the site URLs in `.env` on **each** server (the same two lines everywhere is fine):
@@ -185,7 +203,7 @@ Run these on the site (local or server). In Docker, put `docker compose exec sta
 composer show codigo/statamic-environment-colours
 ```
 
-Good: it prints `name : codigo/statamic-environment-colours`, the version (`versions : * 1.1.0`) and, for a folder install, `path : …/addons/codigo/statamic-environment-colours`. `Package … not found` means it isn't installed: run `composer install` (or the `composer require` from Installation).
+Good: it prints `name : codigo/statamic-environment-colours`, the version (`versions : * 1.2.0`) and, for a folder install, `path : …/addons/codigo/statamic-environment-colours`. `Package … not found` means it isn't installed: run `composer install` (or the `composer require` from Installation).
 
 **2. Statamic has loaded it, and what it detects:**
 
@@ -223,8 +241,8 @@ Detected: staging
 
 ## How it works
 
-- A view composer on Statamic's CP `<head>` partial (`statamic::partials.head`, used by every CP page and the login screen in Statamic 5 and 6) pushes a `<style>` block and a short script to its `head` stack. No assets to publish or build.
-- Statamic 6: the top bar colour comes from the theme variable `--theme-color-global-header-bg`, which the addon overrides (light and dark mode). Statamic 5: the `.global-header` bar is recoloured directly.
+- A view composer on Statamic's CP `<head>` partial (`statamic::partials.head`, used by every CP page and the login screen in Statamic 4, 5 and 6) pushes a `<style>` block and a short script to its `head` stack. No assets to publish or build.
+- Statamic 6: the top bar colour comes from the theme variable `--theme-color-global-header-bg`, which the addon overrides (light and dark mode). Statamic 4 and 5: the `.global-header` bar, its logo and icons are recoloured directly.
 - The script adds the badge and keeps the tab title prefix when Statamic 6 changes the title between pages.
 - The front end of the site is not touched.
 

@@ -34,7 +34,7 @@
     :root, :root.dark {
         --theme-color-global-header-bg: var(--environment-colour) !important;
     }
-    /* Statamic 5: white (or dark) top bar. */
+    /* Statamic 4 and 5: white (or dark) top bar. */
     .global-header {
         background: var(--environment-colour) !important;
         color: var(--environment-colour-text) !important;
@@ -49,8 +49,14 @@
         background: rgb(0 0 0 / 0.15) !important;
         border-color: transparent !important;
     }
-    .global-header .logo path {
+    /* Statamic 4/5: logo and icons (v4 has no .logo class or icon-button class). */
+    .global-header .logo path,
+    .global-header a > div > svg path {
         fill: var(--environment-colour-text) !important;
+    }
+    .global-header .head-link .text-gray,
+    .global-header .head-link svg {
+        color: var(--environment-colour-text) !important;
     }
     html:not(.dark) .global-header .global-search {
         background: #fff;

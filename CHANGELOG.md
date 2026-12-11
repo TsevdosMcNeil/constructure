@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [0.13.5] - 2026-12-11
+
+### Changed
+ - Environment Colours addon 1.2.0: also supports Statamic 4 (header logo and icons recoloured there), PHP `^8.0`. README: how to install on older sites when Composer blocks packages with security advisories. No change in Constructure's behaviour.
+
 ## [0.13.4] - 2026-12-11
 
 ### Added

@@ -200,15 +200,15 @@
         },
         {
             "name": "codigo/statamic-environment-colours",
-            "version": "1.1.0",
+            "version": "1.2.0",
             "dist": {
                 "type": "path",
                 "url": "addons/codigo/statamic-environment-colours",
-                "reference": "6952bcd879bce87442bafcff92c71021dbff2448"
+                "reference": "5c661ccd6d42e09fc996f25a900c481f7e5e847e"
             },
             "require": {
-                "php": "^8.1",
-                "statamic/cms": "^5.0 || ^6.0"
+                "php": "^8.0",
+                "statamic/cms": "^4.0 || ^5.0 || ^6.0"
             },
             "type": "statamic-addon",
             "extra": {

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.2.0] - 2026-12-11
+
+### Added
+ - Statamic 4 support (`statamic/cms` `^4.0 || ^5.0 || ^6.0`, PHP `^8.0`). Tested on Statamic 4.58: top bar, logo and icons recoloured, badge and tab title.
+ - README: installing on older sites when Composer blocks packages with security advisories (`--no-blocking`, or `--no-security-blocking` on Composer 2.9).
+
 ## [1.1.0] - 2026-12-11
 
 ### Added
