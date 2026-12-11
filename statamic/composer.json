@@ -10,6 +10,7 @@
     "type": "project",
     "require": {
         "php": "^8.2",
+        "codigo/statamic-environment-colours": "^1.0",
         "eminos/statamic-tabs": "^1.2",
         "guzzlehttp/guzzle": "^7.9",
         "laravel/framework": "^11.24",
@@ -82,6 +83,10 @@
         ]
     },
     "repositories": [
+        {
+            "type": "path",
+            "url": "addons/*/*"
+        },
         {
             "type": "vcs",
             "url": "https://github.com/studio1902/statamic-peak"

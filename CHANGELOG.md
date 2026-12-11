@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [0.13.0] - 2026-12-11
+
+### Added
+ - Environment Colours addon (`codigo/statamic-environment-colours` 1.0.0) in `statamic/addons/codigo/statamic-environment-colours`, installed from a composer path repository (`addons/*/*`). The Control Panel gets a red top bar and a "● LIVE" badge on production, and a gold top bar and a "● STAGING" badge on staging, plus a coloured stripe on the login screen and "[LIVE]" / "[STAGING]" in the tab title. Local stays normal. Same idea as the Codigo Environment Colours WordPress plugin, and reusable on any Statamic 5 or 6 site (see the addon's README).
+ - `config/environment-colours.php` (the addon's config, published) with the staging URL `https://beta.constructure.tm-studio.co.uk` as default, so staging needs no `.env` change. Production is found by `APP_ENV=production` until `ENVIRONMENT_COLOURS_PRODUCTION_URL` is set.
+ - `.env.example`: the optional `ENVIRONMENT_COLOURS_*` settings.
+ - README: link to the addon's README.
+
 ## [0.12.1] - 2026-12-10
 
 ### Added

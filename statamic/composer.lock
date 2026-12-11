@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "87781874077ce15c483dc73e81f4dc5f",
+    "content-hash": "f4c1c08627687f823e54d4bfd5b27cac",
     "packages": [
         {
             "name": "ajthinking/archetype",
@@ -197,6 +197,56 @@
                 }
             ],
             "time": "2024-02-09T16:56:22+00:00"
+        },
+        {
+            "name": "codigo/statamic-environment-colours",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "addons/codigo/statamic-environment-colours",
+                "reference": "f1ad01c16e7bff552bd9a80c9ff3e514be1e0411"
+            },
+            "require": {
+                "php": "^8.1",
+                "statamic/cms": "^5.0 || ^6.0"
+            },
+            "type": "statamic-addon",
+            "extra": {
+                "statamic": {
+                    "name": "Environment Colours",
+                    "description": "Tints the Control Panel by environment: red for production, gold for staging."
+                },
+                "laravel": {
+                    "providers": [
+                        "Codigo\\EnvironmentColours\\ServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Codigo\\EnvironmentColours\\": "src"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Pablo Rica"
+                }
+            ],
+            "description": "Tints the Statamic Control Panel by environment (red for production, gold for staging) and labels it, so you always know where you are editing.",
+            "keywords": [
+                "control panel",
+                "environment",
+                "production",
+                "staging",
+                "statamic",
+                "statamic-addon"
+            ],
+            "transport-options": {
+                "relative": true
+            }
         },
         {
             "name": "composer/semver",

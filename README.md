@@ -74,6 +74,7 @@ Full installation and deployment notes are in [docs/STATAMIC.md](docs/STATAMIC.m
 | [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Compilation errors (Vite) and other known issues |
 | [DEPLOY.md](docs/DEPLOY.md) | Deploying to staging or production with `deploy.py`: settings, what is uploaded, backups and rollback |
 | [IndicativeSizing.md](docs/IndicativeSizing.md) | The Indicative Sizing tool at `/sizing` |
+| [Environment Colours](statamic/addons/codigo/statamic-environment-colours/README.md) | Addon that colours the Control Panel red on production and gold on staging |
 
 ---
 
