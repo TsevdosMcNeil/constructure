@@ -1,7 +1,7 @@
 {
     "name": "codigo/statamic-environment-colours",
-    "description": "Tints the Statamic Control Panel by environment (red for production, gold for staging) and labels it, so you always know where you are editing.",
-    "version": "1.0.0",
+    "description": "Tints the Statamic Control Panel by environment (red for production, gold for staging, green for local) and labels it, so you always know where you are editing.",
+    "version": "1.1.0",
     "type": "statamic-addon",
     "license": "MIT",
     "keywords": [
@@ -29,7 +29,7 @@
     "extra": {
         "statamic": {
             "name": "Environment Colours",
-            "description": "Tints the Control Panel by environment: red for production, gold for staging."
+            "description": "Tints the Control Panel by environment: red for production, gold for staging, green for local."
         },
         "laravel": {
             "providers": [

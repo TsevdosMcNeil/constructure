@@ -2,13 +2,14 @@
 
 A small Statamic addon that makes the current environment obvious in the Control Panel, so nobody edits the live site thinking it is staging. It is the Statamic version of the Codigo Environment Colours WordPress plugin.
 
-[![version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://semver.org)
+[![version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://semver.org)
 
 | Environment | Top bar | Badge | Tab title |
 | --- | --- | --- | --- |
 | Production | Red `#b32d2e` | ● LIVE | `[LIVE] …` |
 | Staging | Gold `#947000` | ● STAGING | `[STAGING] …` |
-| Unrecognised (e.g. local) | Normal | None | Normal |
+| Local | Green `#2e7d32` | ● LOCAL | `[LOCAL] …` |
+| Unrecognised | Normal | None | Normal |
 
 A coloured stripe also runs along the top of every CP page, including the login screen.
 
@@ -126,6 +127,8 @@ ENVIRONMENT_COLOURS_PRODUCTION_URL=https://example.com
 ENVIRONMENT_COLOURS_STAGING_URL=https://staging.example.com
 ```
 
+Local machines turn green through `APP_ENV=local` without any setting. `ENVIRONMENT_COLOURS_LOCAL_URL` is there if a local URL needs matching too.
+
 Check it on the server:
 
 ```bash
@@ -141,7 +144,7 @@ If a server's config is cached, run `php artisan config:cache` (or `config:clear
 
 `ENVIRONMENT_COLOURS_DETECT` (default `auto`):
 
-- `auto`: the URL the Control Panel is opened on is compared with the configured URLs. If none matches, `APP_ENV` is used (`production` → production, `staging` → staging).
+- `auto`: the URL the Control Panel is opened on is compared with the configured URLs. If none matches, `APP_ENV` is used (`production` → production, `staging` → staging, `local` → local).
 - `url`: URLs only.
 - `app_env`: `APP_ENV` only, no URLs needed.
 
@@ -164,7 +167,7 @@ URLs come first because staging servers often run with `APP_ENV=production`.
 | `ENVIRONMENT_COLOURS_BADGE_POSITION` | `bottom-left` | `bottom-left`, `bottom-right`, `top-left` or `top-right` |
 | `ENVIRONMENT_COLOURS_TITLE_PREFIX` | `true` | `[LABEL]` in front of the tab title |
 
-To change labels or colours, or add environments (e.g. `local` or `uat`), publish the config:
+To change labels or colours, drop the green on local machines (remove the `local` entry), or add environments (e.g. `uat`), publish the config:
 
 ```bash
 php artisan vendor:publish --tag=environment-colours-config

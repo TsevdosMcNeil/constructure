@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [0.13.3] - 2026-12-11
+
+### Added
+ - Environment Colours addon 1.1.0: green Control Panel ("● LOCAL" badge, "[LOCAL]" tab title) on local machines, found by `APP_ENV=local`. Added to the addon and to `config/environment-colours.php`; `.env.example` mentions the optional `ENVIRONMENT_COLOURS_LOCAL_URL`.
+
 ## [0.13.2] - 2026-12-11
 
 ### Added

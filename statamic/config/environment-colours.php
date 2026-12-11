@@ -30,8 +30,8 @@ return [
     | same, as do a trailing slash and upper/lower case in the host. Several
     | URLs per environment can be given, separated by commas.
     |
-    | An unrecognised environment (for example your local machine, with the
-    | defaults below) keeps the normal Control Panel.
+    | An unrecognised environment keeps the normal Control Panel. Remove the
+    | 'local' entry below to keep the normal colours on local machines.
     |
     */
 
@@ -42,7 +42,7 @@ return [
     | Environments
     |--------------------------------------------------------------------------
     |
-    | Checked in order; the first match wins. Add more (e.g. 'local' or 'uat')
+    | Checked in order; the first match wins. Add more (e.g. 'uat')
     | with the same keys.
     |
     | label        Text of the badge, also put in front of the browser tab title.
@@ -74,6 +74,17 @@ return [
             'colour_text' => '#ffffff',
             'accent' => '#d5a927',
             'accent_text' => '#211b0a',
+        ],
+
+        'local' => [
+            'url' => env('ENVIRONMENT_COLOURS_LOCAL_URL'),
+            'app_env' => ['local'],
+            'label' => 'LOCAL',
+            'description' => 'Local development environment',
+            'colour' => '#2e7d32',
+            'colour_text' => '#ffffff',
+            'accent' => '#7ed38a',
+            'accent_text' => '#0b2e13',
         ],
 
     ],
