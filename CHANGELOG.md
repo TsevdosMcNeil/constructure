@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [0.13.2] - 2026-12-11
+
+### Added
+ - Environment Colours addon: `PUBLISHING.md` with the steps to publish it on GitHub, Packagist and the Statamic Marketplace, so CP > Addons shows it as a card with a details page instead of under "Unlisted Addons". Linked from the addon's README.
+
 ## [0.13.1] - 2026-12-11
 
 ### Added

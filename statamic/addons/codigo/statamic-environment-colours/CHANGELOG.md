@@ -19,3 +19,4 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
  - `php please environment-colours:status` shows the settings and what is detected.
  - Unrecognised environments keep the normal Control Panel.
  - README: installing with Docker (`docker compose exec statamic ...`) and on a remote server from the zip (scp, unzip into `addons/codigo/`, composer, `.env`, check; also updating and removing).
+ - PUBLISHING.md: steps to publish the addon on Packagist and the Statamic Marketplace.

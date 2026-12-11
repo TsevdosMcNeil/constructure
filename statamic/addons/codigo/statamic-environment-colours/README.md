@@ -185,6 +185,10 @@ and edit `config/environment-colours.php`. Each environment has `url`, `app_env`
 - A Statamic Pro custom CP theme in Statamic 6 still gets its top bar overridden on recognised environments. Turn that off with `ENVIRONMENT_COLOURS_HEADER=false`.
 - Future Statamic versions may rename the top bar; the stripe, badge and title keep working regardless.
 
+## Publishing
+
+To list the addon on the Statamic Marketplace (so the CP shows it as a card with a details page), see [PUBLISHING.md](PUBLISHING.md).
+
 ## Changelog
 
 [CHANGELOG.md](CHANGELOG.md)
