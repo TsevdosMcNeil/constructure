@@ -52,8 +52,8 @@ See [docs/DOCKER.md](docs/DOCKER.md) for the Docker setup, then:
 cp .env.example .env   # set APP_URL, etc.
 docker compose up -d
 
-docker compose exec app composer install
-docker compose exec app php please make:user
+docker compose exec statamic composer install
+docker compose exec statamic php please make:user
 docker compose exec node npm ci && docker compose exec node npm run build
 ```
 

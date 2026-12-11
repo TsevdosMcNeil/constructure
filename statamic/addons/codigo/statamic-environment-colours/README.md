@@ -44,6 +44,79 @@ composer require codigo/statamic-environment-colours:"*"
 
 Commit the `addons/` folder so it is deployed with the site. Laravel finds the addon by itself, nothing to register.
 
+### In Docker
+
+When the site runs in Docker, run Composer and the addon's commands inside the PHP container, not on your computer. Use the **service** name from `docker-compose.yml` (not the `container_name`), e.g. `statamic` in Constructure:
+
+```bash
+docker compose exec statamic composer install          # after pulling a site that already requires the addon
+docker compose exec statamic composer require codigo/statamic-environment-colours:"*"
+docker compose exec statamic php please environment-colours:status
+docker compose exec statamic php artisan config:clear   # after changing .env
+```
+
+On a server, run them in the folder that holds the server's compose file (or add `-f <file>`).
+
+### On a remote server, from the zip on your computer
+
+Use this for a site that is changed directly on the server. If the site is deployed from git or with a deploy script, add the addon to the project on your computer instead (steps above), commit it and deploy as usual: otherwise the next deploy overwrites the server's `composer.json` and removes the `addons/` folder.
+
+Replace `user@server` with your SSH login and `/path/to/site` with the folder holding the site's `composer.json` and `artisan` (in a Docker project, the folder mounted into the PHP container, e.g. `.../constructure/statamic`).
+
+**1. Upload the zip** (on your computer):
+
+```bash
+scp ~/Downloads/statamic-environment-colours-1.0.0.zip user@server:/tmp/
+```
+
+Add `-P 2222` if SSH uses another port, or `-i ~/.ssh/key` for a specific key.
+
+**2. Unzip it into the site's `addons/` folder** (on the server):
+
+```bash
+ssh user@server
+cd /path/to/site
+mkdir -p addons/codigo
+unzip -o /tmp/statamic-environment-colours-1.0.0.zip -d addons/codigo/
+ls addons/codigo/statamic-environment-colours    # composer.json, src, config, ...
+rm /tmp/statamic-environment-colours-1.0.0.zip
+```
+
+If `unzip` is missing, install it (`sudo apt install unzip`) or use `python3 -m zipfile -e /tmp/statamic-environment-colours-1.0.0.zip addons/codigo/`. If the site's files belong to the web server user, run the commands with `sudo` and fix the owner afterwards, e.g. `sudo chown -R www-data:www-data addons`.
+
+**3. Install it with Composer** (still in `/path/to/site`):
+
+```bash
+composer config repositories.environment-colours path "addons/codigo/statamic-environment-colours"
+composer require codigo/statamic-environment-colours:"*" --update-no-dev --optimize-autoloader
+```
+
+In Docker, run Composer inside the PHP container, from the folder with the server's compose file:
+
+```bash
+cd /path/to/project       # folder with docker-compose.yml
+docker compose exec statamic composer config repositories.environment-colours path "addons/codigo/statamic-environment-colours"
+docker compose exec statamic composer require codigo/statamic-environment-colours:"*" --update-no-dev --optimize-autoloader
+```
+
+**4. Set the URLs and check** (add the lines to the server's `.env`, see Configuration below):
+
+```bash
+nano .env                                 # ENVIRONMENT_COLOURS_PRODUCTION_URL / _STAGING_URL
+php artisan config:clear                  # or config:cache if the site caches its config
+php please environment-colours:status
+```
+
+(In Docker: `docker compose exec statamic php artisan config:clear` and `docker compose exec statamic php please environment-colours:status`.)
+
+Open the Control Panel and reload: the top bar and badge should show the environment.
+
+**Updating** to a newer zip: repeat steps 1 and 2 (`unzip -o` overwrites the old files), then `composer update codigo/statamic-environment-colours` and `php artisan config:clear`.
+
+**Removing**: `composer remove codigo/statamic-environment-colours`, then `composer config --unset repositories.environment-colours` and `rm -rf addons/codigo/statamic-environment-colours`.
+
+**Keep the project in step:** `composer require` changed the server's `composer.json` and `composer.lock`. Copy those changes, and the `addons/` folder, back into the project's repository, or a later deploy will undo them.
+
 ## Configuration
 
 Set the site URLs in `.env` on **each** server (the same two lines everywhere is fine):
@@ -59,6 +132,8 @@ Check it on the server:
 php please environment-colours:status
 php please environment-colours:status --url=https://staging.example.com   # try another URL
 ```
+
+(In Docker: `docker compose exec <service> php please environment-colours:status`.)
 
 If a server's config is cached, run `php artisan config:cache` (or `config:clear`) after changing `.env`.
 

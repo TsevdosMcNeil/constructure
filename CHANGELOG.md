@@ -12,6 +12,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [0.13.1] - 2026-12-11
+
+### Added
+ - Environment Colours addon README: "In Docker" (`docker compose exec statamic composer install`, `... php please environment-colours:status`, `config:clear`) and "On a remote server, from the zip on your computer" (scp, unzip into `addons/codigo/`, composer, `.env`, check; also updating and removing).
+
+### Fixed
+ - README Quick start: `docker compose exec statamic ...` instead of `app`. `exec` takes the service name from `docker-compose.yml` (`statamic`), not the container name (`statamic_app`).
+
 ## [0.13.0] - 2026-12-11
 
 ### Added
