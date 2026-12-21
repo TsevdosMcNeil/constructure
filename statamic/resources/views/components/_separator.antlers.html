@@ -1,0 +1,56 @@
+{{#
+    @name Separator
+    @desc The separator component with a `height` attribute.
+#}}
+
+<!-- /components/_separator.antlers.html -->
+{{ mobile_class = 'lg:hidden' }}
+{{ desktop_class = 'hidden lg:block' }}
+{{ if set_tablet_height && tablet_height }}
+  {{ mobile_class = 'md:hidden' }}
+  {{ desktop_class = 'hidden lg:block' }}
+{{ /if }}
+
+{{ if desktop_height }}
+    {{ if !mobile_height }}
+        {{  mobile_height = desktop_height }}
+    {{ /if }}
+{{ else }}
+    {{ if mobile_height }}
+        {{ desktop_height = mobile_height }}
+    {{ else }}
+        {{ mobile_height = 30 }}
+        {{ desktop_height = 100 }}
+    {{ /if }}
+{{ /if }}
+
+{{ desktop_uts = 'px'  }}
+{{ if desktop_units }}
+    {{ desktop_uts = desktop_units }}
+{{ /if }}
+
+{{ tablet_uts = 'px'  }}
+{{ if tablet_units }}
+    {{ tablet_uts = tablet_units }}
+{{ /if }}
+
+{{ mobile_uts = 'px'  }}
+{{ if mobile_units }}
+    {{ mobile_uts = mobile_units }}
+{{ /if }}
+
+
+
+<div class="w-full {{ mobile_class }}"
+    style="height:{{ mobile_height }}{{ mobile_uts }}"
+></div>
+{{ if set_tablet_height && tablet_height }}
+<div class="w-full hidden tablet-only:block"
+    style="height:{{ tablet_height }}{{ tablet_uts  }}"
+></div>
+{{ /if }}
+<div class="w-full hidden {{ desktop_class }}"
+    style="height:{{ desktop_height }}{{ desktop_uts  }}"
+></div>
+
+<!-- End: /components/_separator.antlers.html -->

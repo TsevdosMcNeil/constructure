@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [0.13.6] - 2026-12-21
+
+### Added
+ - Separator component
+
+
+
 ## [0.13.5] - 2026-12-11
 
 ### Changed

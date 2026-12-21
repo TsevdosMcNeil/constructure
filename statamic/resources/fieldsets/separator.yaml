@@ -1,0 +1,84 @@
+title: Separator
+fields:
+  -
+    handle: desktop_height
+    field:
+      type: integer
+      display: 'Desktop Height'
+      width: 66
+      default: '100'
+  -
+    handle: desktop_units
+    field:
+      options:
+        -
+          key: px
+          value: null
+        -
+          key: vw
+          value: null
+        -
+          key: vh
+          value: null
+      default: px
+      type: select
+      display: Units
+      width: 33
+  -
+    handle: mobile_height
+    field:
+      type: integer
+      display: 'Mobile Height'
+      width: 66
+      default: '30'
+  -
+    handle: mobile_units
+    field:
+      options:
+        -
+          key: px
+          value: null
+        -
+          key: vw
+          value: null
+        -
+          key: vh
+          value: null
+      default: px
+      type: select
+      display: Units
+      width: 33
+  -
+    handle: set_tablet_height
+    field:
+      type: toggle
+      display: 'Set Tablet height'
+      width: 50
+  -
+    handle: tablet_height
+    field:
+      type: integer
+      display: 'Tablet Height'
+      width: 66
+      default: '30'
+      if:
+        set_tablet_height: 'equals true'
+  -
+    handle: tablet_units
+    field:
+      options:
+        -
+          key: px
+          value: null
+        -
+          key: vw
+          value: null
+        -
+          key: vh
+          value: null
+      default: px
+      type: select
+      display: Units
+      width: 33
+      if:
+        set_tablet_height: 'equals true'
